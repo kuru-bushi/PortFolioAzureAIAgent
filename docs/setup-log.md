@@ -109,6 +109,32 @@ Azure プロジェクトの横展開・再現に活用する。
 - `.vscode/extensions.json`: 推奨拡張機能一覧
 - `.vscode/launch.json`: Step1 RAG・評価スクリプトのデバッグ設定
 
+### [9] Azure リソース作成 + 接続確認
+
+#### 作成済みリソース（japaneast）
+| リソース | 名前 | 状態 |
+|---------|------|------|
+| リソースグループ | `rg-portfolio-ai` | Succeeded |
+| Azure AI Search | `portfolio-aisearch-0613` | running（Free tier） |
+
+- エンドポイント: `https://portfolio-aisearch-0613.search.windows.net`
+- キー・Subscription ID は `.env` に記載済み（`.gitignore` 除外）
+
+#### 動作確認結果（`step1_rag/check_env.py`）
+| 項目 | 状態 |
+|------|------|
+| 全 Python パッケージ | ✅ OK |
+| AZURE_SUBSCRIPTION_ID | ✅ 設定済み |
+| AZURE_SEARCH_ENDPOINT / KEY | ✅ 設定済み |
+| Azure AI Search 接続 | ✅ 接続成功（インデックス 0件） |
+| ANTHROPIC_API_KEY | ❌ 未設定（手動で `.env` に追加が必要） |
+| Azure OpenAI | ❌ 申請中（承認後に設定） |
+
+#### 未解決事項
+- `ANTHROPIC_API_KEY` を `.env` に手動追加する（Anthropic Console から取得）
+- Azure OpenAI 承認待ち。承認後に `AZURE_OPENAI_ENDPOINT` / `AZURE_OPENAI_KEY` を設定
+- それまでの代替: `OPENAI_API_KEY`（OpenAI.com）を設定すれば LLM 部分が動く
+
 ### [10] Step 1〜3 要件定義
 - `docs/requirements.md` を新規作成し、3ステップの要件・完了条件を定義
 - **Step 1**: 最小 RAG（Azure AI Search + GPT-4o）+ 評価基盤（azure-ai-evaluation）
