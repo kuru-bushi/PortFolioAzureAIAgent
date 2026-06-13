@@ -55,22 +55,25 @@ Azure 上に最小構成の RAG パイプラインを構築し、品質を数値
 
 | 項目 | 内容 |
 |------|------|
-| 評価データ生成 | Claude API で Q&A ペアを自動生成（インデックス済みドキュメントから） |
+| 評価データ生成 | **Claude Code（VSCode拡張）** がドキュメントを読みQ&Aを生成・保存（APIキー不要） |
 | 既存データ | 手動作成の Q&A セット（オプション）と合わせて使用可 |
 | 改善対象 | チャンキング戦略・検索パラメータ・プロンプト・ハイブリッド検索 |
 | サイクル数 | 最低 3 サイクル（評価 → 分析 → 改善 → 再評価） |
 
-### 評価データ生成フロー（Claude 使用）
+### 評価データ生成フロー（Claude Code 使用、APIキー不要）
 
 ```
-[インデックス済みチャンク]
-    ↓ Claude API（claude-opus-4-8）
-[Q&A ペア自動生成]
+[インデックス済みチャンク（テキストファイル）]
+    ↓ Claude Code（VSCode 拡張）が読み込み
+[Q&A ペアを対話的に生成 → JSON ファイルに保存]
     ↓
 [評価データセット（JSON）]
-    ↓ azure-ai-evaluation SDK
+    ↓ azure-ai-evaluation SDK（Python スクリプト）
 [メトリクス計測]
 ```
+
+- **Anthropic Console APIキーは不要**。Claude Code の認証をそのまま使う
+- Claude Code が `step2_eval_cycle/eval_data.json` を直接生成・編集する
 
 ### 改善候補（サイクルごとに 1〜2 項目を変更）
 
@@ -83,7 +86,7 @@ Azure 上に最小構成の RAG パイプラインを構築し、品質を数値
 | Reranking | セマンティックランカーの有効化 |
 
 ### 完了条件
-- [ ] Claude による評価データ自動生成スクリプトが動作する
+- [ ] Claude Code が評価用 Q&A データセットを `step2_eval_cycle/eval_data.json` に生成
 - [ ] 3 サイクル以上の改善を実施し、メトリクスが向上している
 - [ ] 改善前後のメトリクス比較レポートを `step2_eval_cycle/docs/improvement_report.md` に保存
 

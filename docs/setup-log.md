@@ -127,15 +127,21 @@ Azure プロジェクトの横展開・再現に活用する。
 | AZURE_SUBSCRIPTION_ID | ✅ 設定済み |
 | AZURE_SEARCH_ENDPOINT / KEY | ✅ 設定済み |
 | Azure AI Search 接続 | ✅ 接続成功（インデックス 0件） |
-| ANTHROPIC_API_KEY | ❌ 未設定（手動で `.env` に追加が必要） |
+| ANTHROPIC_API_KEY | ✅ 不要（Claude Code VSCode拡張を使う方式に変更） |
 | Azure OpenAI | ❌ 申請中（承認後に設定） |
 
 #### 未解決事項
-- `ANTHROPIC_API_KEY` を `.env` に手動追加する（Anthropic Console から取得）
-- Azure OpenAI 承認待ち。承認後に `AZURE_OPENAI_ENDPOINT` / `AZURE_OPENAI_KEY` を設定
-- それまでの代替: `OPENAI_API_KEY`（OpenAI.com）を設定すれば LLM 部分が動く
+- Azure OpenAI 承認待ち。承認後に `AZURE_OPENAI_ENDPOINT` / `AZURE_OPENAI_KEY` を `.env` に設定
+- それまでの代替: `OPENAI_API_KEY`（OpenAI.com）を `.env` に設定すれば LLM 部分が動く
+- ANTHROPIC_API_KEY は不要（Step 2 は Claude Code VSCode拡張を使う方式に変更済み）
 
-### [10] Step 1〜3 要件定義
+### [10] Step 2 設計変更 — Claude 利用方式を変更
+- **変更前**: Python スクリプトが Anthropic Console API キーを使って自動生成
+- **変更後**: Claude Code（VSCode 拡張）が対話的にドキュメントを読んで Q&A を生成・保存
+- **理由**: Anthropic Console の API キーが不要になる。Claude Code の認証をそのまま流用
+- `docs/requirements.md` の Step 2 セクションを更新済み
+
+### [11] Step 1〜3 要件定義
 - `docs/requirements.md` を新規作成し、3ステップの要件・完了条件を定義
 - **Step 1**: 最小 RAG（Azure AI Search + GPT-4o）+ 評価基盤（azure-ai-evaluation）
 - **Step 2**: Claude による評価データ自動生成 + 3サイクル改善
