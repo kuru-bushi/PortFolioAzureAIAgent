@@ -1,0 +1,13 @@
+azure-search-documents>=11.4.0
+azure-identity
+openai>=1.0.0
+azure-storage-blob
+azure-ai-documentintelligence
+azure-ai-evaluation
+azure-ai-projects
+promptflow
+promptflow-azure
+python-dotenv
+tiktoken
+pandas
+pypdf
