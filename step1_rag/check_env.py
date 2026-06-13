@@ -38,12 +38,12 @@ required_vars = [
     "AZURE_SUBSCRIPTION_ID",
     "AZURE_SEARCH_ENDPOINT",
     "AZURE_SEARCH_KEY",
-    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",  # Azure OpenAI 承認前の代替 LLM
 ]
 optional_vars = [
     "AZURE_OPENAI_ENDPOINT",
     "AZURE_OPENAI_KEY",
-    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",  # Step2はClaude Code VSCode拡張で対応するため不要
 ]
 for var in required_vars:
     val = os.getenv(var, "")
@@ -68,7 +68,7 @@ try:
 except Exception as e:
     check("Azure AI Search 接続", False, str(e))
 
-print("\n=== 4. Anthropic API ===")
+print("\n=== 4. Anthropic API (optional / Step2はClaude Code VSCode拡張で代替) ===")
 try:
     import anthropic
     api_key = os.getenv("ANTHROPIC_API_KEY", "")
@@ -79,11 +79,11 @@ try:
             max_tokens=10,
             messages=[{"role": "user", "content": "hi"}],
         )
-        check("Anthropic API", True, f"レスポンス確認 OK")
+        check("Anthropic API (optional)", True, "レスポンス確認 OK")
     else:
-        check("Anthropic API", False, "ANTHROPIC_API_KEY が未設定")
+        check("Anthropic API (optional)", False, "未設定 — Step2はClaude Code VSCode拡張で代替")
 except Exception as e:
-    check("Anthropic API", False, str(e))
+    check("Anthropic API (optional)", False, str(e))
 
 print("\n=== 5. Azure OpenAI (optional) ===")
 try:
@@ -97,11 +97,11 @@ try:
             api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-02-01"),
         )
         models = client.models.list()
-        check("Azure OpenAI 接続", True, "接続 OK")
+        check("Azure OpenAI 接続 (optional)", True, "接続 OK")
     else:
-        check("Azure OpenAI 接続", False, "未設定（申請中の場合はスキップ可）")
+        check("Azure OpenAI 接続 (optional)", False, "未設定（申請中の場合はスキップ可）")
 except Exception as e:
-    check("Azure OpenAI 接続", False, str(e))
+    check("Azure OpenAI 接続 (optional)", False, str(e))
 
 # サマリー
 ng = [r for r in results if r[0] == "NG"]
