@@ -85,6 +85,13 @@ Azure プロジェクトの横展開・再現に活用する。
 | `azure-storage-blob` | 12.30.0 | Blob Storage |
 | `azure-ai-documentintelligence` | 1.0.2 | ドキュメント解析 |
 
+### [8] Step 1〜3 要件定義
+- `docs/requirements.md` を新規作成し、3ステップの要件・完了条件を定義
+- **Step 1**: 最小 RAG（Azure AI Search + GPT-4o）+ 評価基盤（azure-ai-evaluation）
+- **Step 2**: Claude による評価データ自動生成 + 3サイクル改善
+- **Step 3**: React/Next.js 独自実装フロント + Azure Functions バックエンド、ローカルビルド → Azure デプロイ
+- ドキュメントドメインは Step 1 開始時に決定する
+
 ---
 
 ## ログの追記ルール
