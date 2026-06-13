@@ -1,0 +1,43 @@
+{
+  // Python
+  "python.defaultInterpreterPath": "${workspaceFolder}/step1_rag/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-python.vscode-pylance"
+  },
+
+  // Editor
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.rulers": [100],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // ファイルツリーから除外（表示しない）
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/node_modules": true,
+    "**/.pytest_cache": true
+  },
+  // 検索から除外
+  "search.exclude": {
+    "**/step1_rag/.venv": true,
+    "**/node_modules": true,
+    "**/__pycache__": true
+  },
+
+  // Azure Functions（Step 3 で使用）
+  "azureFunctions.deploySubpath": "step3_web/api",
+  "azureFunctions.projectLanguage": "Python",
+  "azureFunctions.projectRuntime": "~4",
+
+  // Jupyter
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+
+  // ターミナル
+  "terminal.integrated.env.osx": {
+    "PYTHONPATH": "${workspaceFolder}"
+  }
+}

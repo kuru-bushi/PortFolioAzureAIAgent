@@ -16,8 +16,7 @@ build/
 *.azcopy
 azureauth.json
 
-# IDE
-.vscode/settings.json
+# IDE（ユーザー固有設定のみ除外。settings.json はプロジェクト共通のため追跡する）
 .idea/
 
 # OS

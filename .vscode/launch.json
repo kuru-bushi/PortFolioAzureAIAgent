@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: 現在のファイル",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "python": "${workspaceFolder}/step1_rag/.venv/bin/python",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Step1: RAG パイプライン実行",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/step1_rag/rag_pipeline.py",
+      "python": "${workspaceFolder}/step1_rag/.venv/bin/python",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Step1: 評価スクリプト実行",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/step1_rag/evaluate.py",
+      "python": "${workspaceFolder}/step1_rag/.venv/bin/python",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Step2: 評価データ生成（Claude）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/step2_eval_cycle/generate_eval_data.py",
+      "python": "${workspaceFolder}/step1_rag/.venv/bin/python",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

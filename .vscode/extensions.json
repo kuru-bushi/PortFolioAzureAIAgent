@@ -1,0 +1,24 @@
+{
+  "recommendations": [
+    // Python
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "ms-toolsai.jupyter",
+
+    // Azure（未インストールのもの）
+    "ms-azuretools.vscode-azurefunctions",
+    "ms-azuretools.vscode-azurestaticwebapps",
+    "ms-azuretools.vscode-bicep",
+
+    // すでにインストール済み（参考）
+    "ms-azuretools.vscode-azureresourcegroups",
+
+    // API テスト
+    "humao.rest-client",
+
+    // ユーティリティ
+    "gruntfuggly.todo-tree",
+    "hediet.vscode-drawio"
+  ]
+}

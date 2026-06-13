@@ -85,7 +85,31 @@ Azure プロジェクトの横展開・再現に活用する。
 | `azure-storage-blob` | 12.30.0 | Blob Storage |
 | `azure-ai-documentintelligence` | 1.0.2 | ドキュメント解析 |
 
-### [8] Step 1〜3 要件定義
+### [8] VSCode 連携設定 + 開発ツールインストール
+
+#### インストール済みツール
+| ツール | バージョン | コマンド |
+|--------|-----------|---------|
+| Azure CLI | 2.87.0 | `/opt/homebrew/bin/az` |
+| Azure Functions Core Tools | 4.12.0 | `/opt/homebrew/bin/func` |
+
+- **注意**: `az` / `func` はシェル起動時に PATH が通っていない場合がある。フルパスで実行するか `~/.zshrc` に `/opt/homebrew/bin` を追加する
+- `brew trust azure/functions` を実行してから azure-functions-core-tools@4 をインストール（信頼されていないタップのため）
+
+#### インストール済み VSCode 拡張機能
+| 拡張機能 | 用途 |
+|---------|------|
+| ms-azuretools.vscode-azurefunctions | Azure Functions ローカル開発・デプロイ |
+| ms-azuretools.vscode-azurestaticwebapps | Static Web Apps デプロイ（Step 3） |
+| ms-azuretools.vscode-bicep | Bicep IaC 編集・検証 |
+| humao.rest-client | API テスト（.http ファイル） |
+
+#### 作成した VSCode 設定ファイル
+- `.vscode/settings.json`: Python インタープリタ・フォーマット・除外設定
+- `.vscode/extensions.json`: 推奨拡張機能一覧
+- `.vscode/launch.json`: Step1 RAG・評価スクリプトのデバッグ設定
+
+### [10] Step 1〜3 要件定義
 - `docs/requirements.md` を新規作成し、3ステップの要件・完了条件を定義
 - **Step 1**: 最小 RAG（Azure AI Search + GPT-4o）+ 評価基盤（azure-ai-evaluation）
 - **Step 2**: Claude による評価データ自動生成 + 3サイクル改善
