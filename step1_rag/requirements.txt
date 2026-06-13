@@ -8,6 +8,7 @@ azure-ai-projects
 promptflow
 promptflow-azure
 python-dotenv
+anthropic
 tiktoken
 pandas
 pypdf
