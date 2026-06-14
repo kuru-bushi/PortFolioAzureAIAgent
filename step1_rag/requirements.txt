@@ -9,6 +9,7 @@ promptflow
 promptflow-azure
 python-dotenv
 anthropic
+datasets
 tiktoken
 pandas
 pypdf
